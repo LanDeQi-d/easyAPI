@@ -22,3 +22,5 @@
 .wrap{padding-inline:0}.commercial-header{max-width:none;margin:0}.creation-card,.creation-info>div{min-width:0}.creation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.document-sheet,.video-monitor{max-width:100%}.creation-info img{flex-shrink:0}
 @media(max-width:650px){.creation-grid{grid-template-columns:minmax(0,1fr)}.creation-art{padding-inline:20px}.document-sheet{width:min(255px,100%)}.video-monitor{width:min(315px,100%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}.product-showcase{transform:none}.editorial-sun{transform:rotate(8deg)}}
+
+.commercial-header .site-nav nav .mega-grid>a:nth-child(n){display:flex}.commercial-header .site-nav nav>a:nth-child(n){display:block}

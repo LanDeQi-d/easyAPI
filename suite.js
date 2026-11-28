@@ -1,0 +1,1 @@
+(()=>{function update(){const en=document.documentElement.lang.startsWith('en');document.querySelectorAll('[data-zh]').forEach(e=>e.hidden=en);document.querySelectorAll('[data-en]').forEach(e=>e.hidden=!en)}new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update()})();
