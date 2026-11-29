@@ -1,0 +1,36 @@
+name: Validate packaged Mac local models
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAC_RELEASE_TAG: v2026.11.29-mac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download and mount the actual easyAPI package
+        run: |
+          gh release download "$MAC_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'easy-API-2.2.1-mac-${{ matrix.arch }}.dmg'
+          mkdir mac-mounted
+          hdiutil attach 'easy-API-2.2.1-mac-${{ matrix.arch }}.dmg' -nobrowse -readonly -mountpoint "$PWD/mac-mounted"
+      - name: Validate bundled runtime and perform local model inference
+        run: node mac-build/package-test.mjs
+      - if: always()
+        run: |
+          hdiutil detach "$PWD/mac-mounted" || true
+          if test -f mac-model-${{ matrix.arch }}.json; then gh release upload "$MAC_RELEASE_TAG" mac-model-${{ matrix.arch }}.json --repo "$GITHUB_REPOSITORY" --clobber; fi

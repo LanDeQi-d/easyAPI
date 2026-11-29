@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import {randomBytes} from 'node:crypto';import assert from 'node:assert/strict';
+const mount=path.resolve('mac-mounted'),name=(await fs.readdir(mount)).find(n=>n.endsWith('.app')),resources=path.join(mount,name,'Contents/Resources'),runtime=path.join(resources,'easyai'),binary=path.join(runtime,'llama-server'),result={arch:process.arch,ok:false,checks:[]};let child;
+try{
+ const version=spawnSync(binary,['--version'],{encoding:'utf8'});assert.equal(version.status,0,version.stderr);result.runtimeVersion=(version.stdout+version.stderr).slice(0,1000);result.checks.push('Bundled native runtime executes from mounted installer');
+ for(const file of ['easyai-qwen3-0.6b.gguf','gemma-3-270m-it-qat-Q4_0.gguf'])assert((await fs.stat(path.join(runtime,file))).size>1000000);
+ const key=randomBytes(24).toString('hex'),env={...process.env,LLAMA_API_KEY:key};delete env.GH_TOKEN;delete env.GITHUB_TOKEN;
+ child=spawn(binary,['--model',path.join(runtime,'easyai-qwen3-0.6b.gguf'),'--host','127.0.0.1','--port','18135','--ctx-size','1024','--threads','2','--parallel','1','--gpu-layers','0','--alias','easyai-smoke','--no-webui'],{cwd:runtime,env,detached:true,stdio:['ignore','ignore','ignore']});
+ child.on('error',()=>{});let ready=false;
+ for(let i=0;i<90;i++){if(child.exitCode!==null)throw Error('Bundled model server exited: '+child.exitCode);try{const response=await fetch('http://127.0.0.1:18135/health',{headers:{Authorization:'Bearer '+key},signal:AbortSignal.timeout(1500)});if(response.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,1000));}
+ assert(ready,'Model server did not become ready');
+ const response=await fetch('http://127.0.0.1:18135/v1/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'easyai-smoke',prompt:'Hello',max_tokens:4,stream:false}),signal:AbortSignal.timeout(60000)});
+ assert(response.ok,'Inference HTTP status '+response.status);const data=await response.json();assert(data.choices?.length&&typeof data.choices[0].text==='string');assert(data.usage?.completion_tokens>0);result.tokens=data.usage.completion_tokens;result.checks.push('Bundled Qwen GGUF loads and generates tokens through local compatible API');result.ok=true;
+}catch(error){result.error=String(error.stack);process.exitCode=1;}finally{if(child)try{process.kill(-child.pid,'SIGKILL')}catch{}await fs.writeFile(`mac-model-${process.arch}.json`,JSON.stringify(result,null,2));console.log(JSON.stringify(result));}
