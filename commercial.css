@@ -24,3 +24,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}.product-showcase{transform:none}.editorial-sun{transform:rotate(8deg)}}
 
 .commercial-header .site-nav nav .mega-grid>a:nth-child(n){display:flex}.commercial-header .site-nav nav>a:nth-child(n){display:block}
+
+[data-mac-product]{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}[data-mac-product]>small{width:100%;font-size:14px;color:var(--muted)}.download-list article [data-mac-product]{grid-column:2/-1}.download-list [data-mac-product] a{font-size:14px;min-height:36px;padding:8px 13px}#mac-release-note{font-size:13px;color:var(--muted);line-height:1.9;max-width:950px}

@@ -1,0 +1,352 @@
+{
+  "release": "v2026.11.29-mac",
+  "minMacOS": "14.0",
+  "signing": "ad-hoc",
+  "notarized": false,
+  "preview": true,
+  "generatedAt": "2026-11-29T14:08:11.325820+00:00",
+  "apps": [
+    {
+      "name": "easy AI friend",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-AI-friend-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-AI-friend-0.1.0-mac-arm64.dmg",
+      "bytes": 133838194,
+      "sha256": "19beec8dbb07fd96e572679fdb74d749454a87522c5dbd8af5dc7645bf7673bc"
+    },
+    {
+      "name": "easy AI friend",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-AI-friend-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-AI-friend-0.1.0-mac-x64.dmg",
+      "bytes": 141120949,
+      "sha256": "aa84a9135fc0fa95260a284807b285839799ef2db03fc23cea2c74bd0a925a1f"
+    },
+    {
+      "name": "easy API平台",
+      "version": "2.2.1",
+      "arch": "arm64",
+      "file": "easy-API-2.2.1-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-API-2.2.1-mac-arm64.dmg",
+      "bytes": 963188863,
+      "sha256": "85e3f94c15e963ee80a4ff8b0f51b0de22202dff5f74d2d99dce0377b1828ce0"
+    },
+    {
+      "name": "easy API平台",
+      "version": "2.2.1",
+      "arch": "x64",
+      "file": "easy-API-2.2.1-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-API-2.2.1-mac-x64.dmg",
+      "bytes": 965449913,
+      "sha256": "4587d18d1f44ca0fbb16e0faf7c82deb7835cbd3ae7268b643a3c761fb929e7f"
+    },
+    {
+      "name": "easy Blackboard",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Blackboard-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Blackboard-0.1.0-mac-arm64.dmg",
+      "bytes": 131424145,
+      "sha256": "05c8dca142369d82b670cd1aec1d8443465ed928719756bb1bb2afb8af43d67c"
+    },
+    {
+      "name": "easy Blackboard",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Blackboard-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Blackboard-0.1.0-mac-x64.dmg",
+      "bytes": 138390818,
+      "sha256": "5eb632a9e5f778ed86ed7310520bf0940240cd64f265f40934416a3b21f56743"
+    },
+    {
+      "name": "easy Browser",
+      "version": "1.1.0",
+      "arch": "arm64",
+      "file": "easy-Browser-1.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Browser-1.1.0-mac-arm64.dmg",
+      "bytes": 141048151,
+      "sha256": "850c3fa8d0a05454d954b6803f9b41488bceaaceb9ce3d3a95d2d00cab180447"
+    },
+    {
+      "name": "easy Browser",
+      "version": "1.1.0",
+      "arch": "x64",
+      "file": "easy-Browser-1.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Browser-1.1.0-mac-x64.dmg",
+      "bytes": 144445297,
+      "sha256": "d136ef4c7c1fc65f84d2666385a912e87c90d71b74e93c2468c0c0cf8827be8a"
+    },
+    {
+      "name": "easy Claw",
+      "version": "0.2.0",
+      "arch": "arm64",
+      "file": "easy-Claw-0.2.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Claw-0.2.0-mac-arm64.dmg",
+      "bytes": 132863553,
+      "sha256": "6c4eb255a6735a85c0cb8621529dd1be0ef2f3388535b0440fb146c210c026a3"
+    },
+    {
+      "name": "easy Claw",
+      "version": "0.2.0",
+      "arch": "x64",
+      "file": "easy-Claw-0.2.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Claw-0.2.0-mac-x64.dmg",
+      "bytes": 139950543,
+      "sha256": "fc0ff914f8ab9d002ef0ceb8172ce7512f69f8b7feb910e507ea0b1e1435a3e8"
+    },
+    {
+      "name": "easy Clock",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Clock-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Clock-0.1.0-mac-arm64.dmg",
+      "bytes": 131462253,
+      "sha256": "a4fad4612646ed942f22e6555b2b351c56ca72404f7e156983c109cdd29ebd5e"
+    },
+    {
+      "name": "easy Clock",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Clock-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Clock-0.1.0-mac-x64.dmg",
+      "bytes": 138510279,
+      "sha256": "aabcb1e46dcafd8005ddb1fe88f2125c6cd2eb458d6dcd38fddecff9ee27eb45"
+    },
+    {
+      "name": "easy Code",
+      "version": "1.2.1",
+      "arch": "arm64",
+      "file": "easy-Code-1.2.1-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Code-1.2.1-mac-arm64.dmg",
+      "bytes": 131366936,
+      "sha256": "dfadf91b282a2d68d25a575d2eaa46bfa98255c60294e9c48feb923ce87dc4fe"
+    },
+    {
+      "name": "easy Code",
+      "version": "1.2.1",
+      "arch": "x64",
+      "file": "easy-Code-1.2.1-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Code-1.2.1-mac-x64.dmg",
+      "bytes": 138393935,
+      "sha256": "12471405408104e4febd99485a82d7ab0b0eab19a133cb7a8f21fe45a8201d64"
+    },
+    {
+      "name": "easy Cut",
+      "version": "0.2.0",
+      "arch": "arm64",
+      "file": "easy-Cut-0.2.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Cut-0.2.0-mac-arm64.dmg",
+      "bytes": 165464281,
+      "sha256": "ba74edc6096317f2afadf55b36f4095435247a1445520f43fd0574881ec49b51"
+    },
+    {
+      "name": "easy Cut",
+      "version": "0.2.0",
+      "arch": "x64",
+      "file": "easy-Cut-0.2.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Cut-0.2.0-mac-x64.dmg",
+      "bytes": 182006593,
+      "sha256": "89ce90361d75788759943f74bd5fc9505c6e42803485a8ff5efbe7f78fe82349"
+    },
+    {
+      "name": "easy Day",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Day-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Day-0.1.0-mac-arm64.dmg",
+      "bytes": 131111083,
+      "sha256": "c0b3fe4f84cc32441b1781faf7cc307a06208ad6565764da77324fcd0415da26"
+    },
+    {
+      "name": "easy Day",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Day-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Day-0.1.0-mac-x64.dmg",
+      "bytes": 138563066,
+      "sha256": "611f612b150504169c502e899f9823b3a3b24265217324715a2b470a0688565b"
+    },
+    {
+      "name": "easy Dev",
+      "version": "0.2.0",
+      "arch": "arm64",
+      "file": "easy-Dev-0.2.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Dev-0.2.0-mac-arm64.dmg",
+      "bytes": 145201997,
+      "sha256": "84eebf0b34ec38062831ef13e09a6c01b7867867ddfdd243debe026d586945ba"
+    },
+    {
+      "name": "easy Dev",
+      "version": "0.2.0",
+      "arch": "x64",
+      "file": "easy-Dev-0.2.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Dev-0.2.0-mac-x64.dmg",
+      "bytes": 152482461,
+      "sha256": "a965ceb7f656da9e4ceb44d56414be38ae0b36dac918e2ffe22f14f2e82385d3"
+    },
+    {
+      "name": "easy Games",
+      "version": "0.9.0",
+      "arch": "arm64",
+      "file": "easy-Games-0.9.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Games-0.9.0-mac-arm64.dmg",
+      "bytes": 132599289,
+      "sha256": "f2837f348193a1995e5aaa2f542116752402918b7d08a94f25ca32b5a3fb2deb"
+    },
+    {
+      "name": "easy Games",
+      "version": "0.9.0",
+      "arch": "x64",
+      "file": "easy-Games-0.9.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Games-0.9.0-mac-x64.dmg",
+      "bytes": 139750013,
+      "sha256": "eb3917261b3dd621b889be4867e5fd43e97c791a3f73535e5dbc20a96d41d824"
+    },
+    {
+      "name": "easy Mail",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Mail-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Mail-0.1.0-mac-arm64.dmg",
+      "bytes": 146138246,
+      "sha256": "80446ef8ced1596f3a36715992b0c091fa4d430cf998b5f2fa4f03eb064e1eee"
+    },
+    {
+      "name": "easy Mail",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Mail-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Mail-0.1.0-mac-x64.dmg",
+      "bytes": 152383079,
+      "sha256": "59ead6a83be8fce0cb50287ef590296fbe7a6e05b0bfc0fd48c11eb8c46efeab"
+    },
+    {
+      "name": "easy Music",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Music-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Music-0.1.0-mac-arm64.dmg",
+      "bytes": 133118957,
+      "sha256": "3fb05d3c63a3c2d222e1d106df38349df9086fbfa06720eccf82667cdef25314"
+    },
+    {
+      "name": "easy Music",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Music-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Music-0.1.0-mac-x64.dmg",
+      "bytes": 140093600,
+      "sha256": "3289f936c0bd441c8ae72d10daf1beae59f607ac293a11d7395f2e4f1593aeb6"
+    },
+    {
+      "name": "easy Pet",
+      "version": "0.2.0",
+      "arch": "arm64",
+      "file": "easy-Pet-0.2.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Pet-0.2.0-mac-arm64.dmg",
+      "bytes": 214931300,
+      "sha256": "66f8768a64a067add7f4cff479962d08ba66ddcac4433e14a307f294cab1f069"
+    },
+    {
+      "name": "easy Pet",
+      "version": "0.2.0",
+      "arch": "x64",
+      "file": "easy-Pet-0.2.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Pet-0.2.0-mac-x64.dmg",
+      "bytes": 222170610,
+      "sha256": "1b50881ddeb865b3b32058e2f176db105afc4edf8c4062138b7280596f7e3b3e"
+    },
+    {
+      "name": "easy Plan",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Plan-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Plan-0.1.0-mac-arm64.dmg",
+      "bytes": 131533256,
+      "sha256": "fb6682eee8ffd53527bb34fd5155b9388e0e1082570f1c2b2c6b855cb6a7d0b1"
+    },
+    {
+      "name": "easy Plan",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Plan-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Plan-0.1.0-mac-x64.dmg",
+      "bytes": 139055978,
+      "sha256": "d32e50a33460d5a93f0599ead6da1df49777f396f7bbddffdcaccd4f08dbc05b"
+    },
+    {
+      "name": "easy Screen",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Screen-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Screen-0.1.0-mac-arm64.dmg",
+      "bytes": 151926864,
+      "sha256": "42266f01c9779513ffa820ccafbf76c3aacba290d353c7ba249bca25971c65ef"
+    },
+    {
+      "name": "easy Screen",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Screen-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Screen-0.1.0-mac-x64.dmg",
+      "bytes": 166552097,
+      "sha256": "ace993375cf70aa54da82ff7525f41042c0c069a6bc4eab55d42df8bef60f879"
+    },
+    {
+      "name": "easy Translate",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "file": "easy-Translate-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Translate-0.1.0-mac-arm64.dmg",
+      "bytes": 131313813,
+      "sha256": "806732515ab6808d6c8629e58f4ec40d9ef9ec19f1c283b9c2a3d916713d853c"
+    },
+    {
+      "name": "easy Translate",
+      "version": "0.1.0",
+      "arch": "x64",
+      "file": "easy-Translate-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-Translate-0.1.0-mac-x64.dmg",
+      "bytes": 138358544,
+      "sha256": "f557e980914e5e150289c9f768d84ce92910a8023b693b94614fb3c3c9aec059"
+    },
+    {
+      "name": "easy WPS",
+      "version": "0.2.0",
+      "arch": "arm64",
+      "file": "easy-WPS-0.2.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-WPS-0.2.0-mac-arm64.dmg",
+      "bytes": 236329899,
+      "sha256": "4a6ea08332a515e7db5d9ad1af272d3234f69ccfd7f2b51052022c0af0417c5a"
+    },
+    {
+      "name": "easy WPS",
+      "version": "0.2.0",
+      "arch": "x64",
+      "file": "easy-WPS-0.2.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/easy-WPS-0.2.0-mac-x64.dmg",
+      "bytes": 233666509,
+      "sha256": "3d37bffd2ea37ba65c083cf59377f38872378231c9d56e8b8244fe97f6543257"
+    },
+    {
+      "name": "Otti",
+      "version": "0.3.0",
+      "arch": "arm64",
+      "file": "Otti-0.3.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/Otti-0.3.0-mac-arm64.dmg",
+      "bytes": 140152533,
+      "sha256": "8ad7a24d09c6d8f6dac40ec0fd2e5f2cbaf283ce97d2beb5db229cefb3dbed9f"
+    },
+    {
+      "name": "Otti",
+      "version": "0.3.0",
+      "arch": "x64",
+      "file": "Otti-0.3.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/untagged-bd91dfc8a20481a66a27/Otti-0.3.0-mac-x64.dmg",
+      "bytes": 148290606,
+      "sha256": "9b91c02fa5da6d202ec7d11e5719532b3a86bdef05819965e701d17d3d246846"
+    }
+  ]
+}
