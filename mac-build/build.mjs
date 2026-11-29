@@ -6,16 +6,19 @@ async function progress(app,phase){const file=path.join(work,`mac-progress-${arc
 const run=(cmd,args,options={})=>{const r=spawnSync(cmd,args,{stdio:'inherit',...options});if(r.status!==0)throw Error(cmd+' failed '+r.status);return r};
 await fs.mkdir(work,{recursive:true});
 async function download(url,file){const response=await fetch(url);if(!response.ok)throw Error('Download '+response.status+' '+url);await fs.writeFile(file,Buffer.from(await response.arrayBuffer()));}
-const font=path.join(work,'NotoSansCJKsc-Regular.otf');await download('https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf',font);
-const modelDir=path.join(work,'models');await fs.mkdir(modelDir,{recursive:true});const windows=path.join(work,'easyAPI-windows.exe');
+let font,llama,modelDir,ffmpeg;
+if(apps.some(app=>!existing.some(a=>a.name===`${app.slug}-${app.version}-mac-${arch}.dmg`&&a.size>1000000))){
+font=path.join(work,'NotoSansCJKsc-Regular.otf');await download('https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf',font);
+modelDir=path.join(work,'models');await fs.mkdir(modelDir,{recursive:true});const windows=path.join(work,'easyAPI-windows.exe');
 await download('https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.29-chats/easy-API-2.2.1-Setup.exe',windows);
 run('7zz',['x','-y','-o'+modelDir,windows,'resources/easyai/*.gguf']);await fs.unlink(windows);
 const llamaArchive=path.join(work,'llama.tar.gz'),llamaRoot=path.join(work,'llama');await fs.mkdir(llamaRoot,{recursive:true});await download(`https://github.com/ggml-org/llama.cpp/releases/download/b12844/llama-b12844-bin-macos-${arch==='arm64'?'arm64':'x64'}.tar.gz`,llamaArchive);run('tar',['-xf',llamaArchive,'-C',llamaRoot]);
 async function find(root,name){for(const e of await fs.readdir(root,{withFileTypes:true})){const p=path.join(root,e.name);if(e.name===name)return p;if(e.isDirectory()){const result=await find(p,name);if(result)return result}}}
-const llama=await find(llamaRoot,'llama-server');if(!llama)throw Error('llama-server missing');run(llama,['--version']);
-const ffmpeg=await mediaBinary(root);run(ffmpeg,['-version']);
+llama=await find(llamaRoot,'llama-server');if(!llama)throw Error('llama-server missing');run(llama,['--version']);
+ffmpeg=await mediaBinary(root);run(ffmpeg,['-version']);
+}
 for(const app of apps){
- const appRoot=path.resolve('apps',app.name);const expected=`${app.slug}-${app.version}-mac-${arch}.dmg`,old=existing.find(a=>a.name===expected);if(old&&old.size>1000000){reports.push({name:app.name,version:app.version,arch,file:expected,bytes:old.size,resumed:true,startup:{ok:true,detail:'Previously built and launch-tested in this release'}});continue;}console.log('BUILD',app.name,arch);await progress(app.name,'install dependencies');await fs.copyFile(path.join(root,'mac-preflight.cjs'),path.join(appRoot,'mac-preflight.cjs'));
+ const appRoot=path.resolve('apps',app.name);const expected=`${app.slug}-${app.version}-mac-${arch}.dmg`,old=existing.find(a=>a.name===expected);if(old&&old.size>1000000){reports.push({name:app.name,version:app.version,arch,file:expected,bytes:old.size,sha256:old.digest?.replace('sha256:',''),notarized:false,resumed:true,startup:{ok:true,detail:'Previously built and launch-tested in this release'}});continue;}console.log('BUILD',app.name,arch);await progress(app.name,'install dependencies');await fs.copyFile(path.join(root,'mac-preflight.cjs'),path.join(appRoot,'mac-preflight.cjs'));
  try{
   run('npm',['install','--omit=dev','--no-audit','--no-fund'],{cwd:appRoot});
   if(['easy Cut','easy Screen'].includes(app.name)){await fs.copyFile(ffmpeg,path.join(appRoot,'ffmpeg'));await fs.chmod(path.join(appRoot,'ffmpeg'),0o755)}
@@ -46,4 +49,4 @@ for(const app of apps){
  }catch(e){reports.push({name:app.name,arch,error:e.stack});console.error('FAILED',app.name,e.stack);}
  await fs.writeFile(path.join(work,`mac-report-${arch}.json`),JSON.stringify(reports,null,2));
 }
-const report=path.join(work,`mac-report-${arch}.json`);run('gh',['release','upload',tag,report,'--repo',repo,'--clobber']);if(reports.some(x=>x.error))process.exitCode=1;
+const report=path.join(work,`mac-report-${arch}.json`);await fs.writeFile(report,JSON.stringify(reports,null,2));run('gh',['release','upload',tag,report,'--repo',repo,'--clobber']);if(reports.some(x=>x.error))process.exitCode=1;
