@@ -1,4 +1,4 @@
-import fs from 'node:fs/promises';import fsSync from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync,spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';import packager from '@electron/packager';
+import fs from 'node:fs/promises';import fsSync from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync,spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';import {packager} from '@electron/packager';
 const root=path.dirname(fileURLToPath(import.meta.url)),work=path.resolve('mac-work'),arch=process.arch,tag=process.env.MAC_RELEASE_TAG||'v2026.11.29-mac',repo=process.env.GITHUB_REPOSITORY||'LanDeQi-d/easyAPI';
 const apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8'));const reports=[];const run=(cmd,args,options={})=>{const r=spawnSync(cmd,args,{stdio:'inherit',...options});if(r.status!==0)throw Error(cmd+' failed '+r.status);return r};
 await fs.mkdir(work,{recursive:true});
