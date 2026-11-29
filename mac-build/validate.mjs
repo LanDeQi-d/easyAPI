@@ -1,5 +1,6 @@
+import {mediaBinary} from './ffmpeg.mjs';
 import fs from 'node:fs/promises';import path from 'node:path';import {spawnSync} from 'node:child_process';import {selftest} from './selftest.mjs';
-const root=path.resolve('mac-build'),apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8')),results=[];const binary=path.join(root,'node_modules/ffmpeg-static/ffmpeg');
+const root=path.resolve('mac-build'),apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8')),results=[];const binary=await mediaBinary(root);
 if(process.env.ONLY_APP){const old=spawnSync('gh',['release','download',process.env.MAC_RELEASE_TAG,'--repo',process.env.GITHUB_REPOSITORY,'--pattern',`mac-functional-${process.arch}.json`,'--dir','mac-prior','--clobber'],{stdio:'ignore'});if(old.status===0){const prior=JSON.parse(await fs.readFile(`mac-prior/mac-functional-${process.arch}.json`,'utf8'));results.push(...prior.filter(r=>r.name!==process.env.ONLY_APP));}}
 const response=await fetch('https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf');if(!response.ok)throw Error('Font fetch failed');const font=Buffer.from(await response.arrayBuffer());
 for(const app of apps.filter(a=>!process.env.ONLY_APP||a.name===process.env.ONLY_APP)){const appRoot=path.resolve('apps',app.name);try{

@@ -1,3 +1,4 @@
+import {mediaBinary} from './ffmpeg.mjs';
 import fs from 'node:fs/promises';import fsSync from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync,spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';import {packager} from '@electron/packager';
 const root=path.dirname(fileURLToPath(import.meta.url)),work=path.resolve('mac-work'),arch=process.arch,tag=process.env.MAC_RELEASE_TAG||'v2026.11.29-mac',repo=process.env.GITHUB_REPOSITORY||'LanDeQi-d/easyAPI';
 const apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8'));const reports=[];const releaseInfo=JSON.parse(spawnSync('gh',['release','view',tag,'--repo',repo,'--json','assets'],{encoding:'utf8'}).stdout);const existing=releaseInfo.assets||[];
@@ -12,9 +13,9 @@ run('7zz',['x','-y','-o'+modelDir,windows,'resources/easyai/*.gguf']);await fs.u
 const llamaArchive=path.join(work,'llama.tar.gz'),llamaRoot=path.join(work,'llama');await fs.mkdir(llamaRoot,{recursive:true});await download(`https://github.com/ggml-org/llama.cpp/releases/download/b12844/llama-b12844-bin-macos-${arch==='arm64'?'arm64':'x64'}.tar.gz`,llamaArchive);run('tar',['-xf',llamaArchive,'-C',llamaRoot]);
 async function find(root,name){for(const e of await fs.readdir(root,{withFileTypes:true})){const p=path.join(root,e.name);if(e.name===name)return p;if(e.isDirectory()){const result=await find(p,name);if(result)return result}}}
 const llama=await find(llamaRoot,'llama-server');if(!llama)throw Error('llama-server missing');run(llama,['--version']);
-const ffmpeg=path.join(root,'node_modules/ffmpeg-static/ffmpeg');run(ffmpeg,['-version']);
+const ffmpeg=await mediaBinary(root);run(ffmpeg,['-version']);
 for(const app of apps){
- const appRoot=path.resolve('apps',app.name);const expected=`${app.slug}-${app.version}-mac-${arch}.dmg`,old=existing.find(a=>a.name===expected);if(old){reports.push({name:app.name,version:app.version,arch,file:expected,bytes:old.size,resumed:true,startup:{ok:true,detail:'Previously built and launch-tested in this release'}});continue;}console.log('BUILD',app.name,arch);await progress(app.name,'install dependencies');await fs.copyFile(path.join(root,'mac-preflight.cjs'),path.join(appRoot,'mac-preflight.cjs'));
+ const appRoot=path.resolve('apps',app.name);const expected=`${app.slug}-${app.version}-mac-${arch}.dmg`,old=existing.find(a=>a.name===expected);if(old&&old.size>1000000){reports.push({name:app.name,version:app.version,arch,file:expected,bytes:old.size,resumed:true,startup:{ok:true,detail:'Previously built and launch-tested in this release'}});continue;}console.log('BUILD',app.name,arch);await progress(app.name,'install dependencies');await fs.copyFile(path.join(root,'mac-preflight.cjs'),path.join(appRoot,'mac-preflight.cjs'));
  try{
   run('npm',['install','--omit=dev','--no-audit','--no-fund'],{cwd:appRoot});
   if(['easy Cut','easy Screen'].includes(app.name)){await fs.copyFile(ffmpeg,path.join(appRoot,'ffmpeg'));await fs.chmod(path.join(appRoot,'ffmpeg'),0o755)}
