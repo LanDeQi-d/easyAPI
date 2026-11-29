@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';import fsSync from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync,spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import crypto from 'node:crypto';import {packager} from '@electron/packager';
 const root=path.dirname(fileURLToPath(import.meta.url)),work=path.resolve('mac-work'),arch=process.arch,tag=process.env.MAC_RELEASE_TAG||'v2026.11.29-mac',repo=process.env.GITHUB_REPOSITORY||'LanDeQi-d/easyAPI';
-const apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8'));const reports=[];const run=(cmd,args,options={})=>{const r=spawnSync(cmd,args,{stdio:'inherit',...options});if(r.status!==0)throw Error(cmd+' failed '+r.status);return r};
+const apps=JSON.parse(await fs.readFile(path.join(root,'apps.json'),'utf8'));const reports=[];const releaseInfo=JSON.parse(spawnSync('gh',['release','view',tag,'--repo',repo,'--json','assets'],{encoding:'utf8'}).stdout);const existing=releaseInfo.assets||[];
+async function progress(app,phase){const file=path.join(work,`mac-progress-${arch}.json`);await fs.writeFile(file,JSON.stringify({app,phase,time:new Date().toISOString(),completed:reports.filter(r=>!r.error).length}));spawnSync('gh',['release','upload',tag,file,'--repo',repo,'--clobber'],{stdio:'ignore'});}
+const run=(cmd,args,options={})=>{const r=spawnSync(cmd,args,{stdio:'inherit',...options});if(r.status!==0)throw Error(cmd+' failed '+r.status);return r};
 await fs.mkdir(work,{recursive:true});
 async function download(url,file){const response=await fetch(url);if(!response.ok)throw Error('Download '+response.status+' '+url);await fs.writeFile(file,Buffer.from(await response.arrayBuffer()));}
 const font=path.join(work,'NotoSansCJKsc-Regular.otf');await download('https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf',font);
@@ -12,7 +14,7 @@ async function find(root,name){for(const e of await fs.readdir(root,{withFileTyp
 const llama=await find(llamaRoot,'llama-server');if(!llama)throw Error('llama-server missing');run(llama,['--version']);
 const ffmpeg=path.join(root,'node_modules/ffmpeg-static/ffmpeg');run(ffmpeg,['-version']);
 for(const app of apps){
- const appRoot=path.resolve('apps',app.name);console.log('BUILD',app.name,arch);
+ const appRoot=path.resolve('apps',app.name);const expected=`${app.slug}-${app.version}-mac-${arch}.dmg`,old=existing.find(a=>a.name===expected);if(old){reports.push({name:app.name,version:app.version,arch,file:expected,bytes:old.size,resumed:true,startup:{ok:true,detail:'Previously built and launch-tested in this release'}});continue;}console.log('BUILD',app.name,arch);await progress(app.name,'install dependencies');await fs.copyFile(path.join(root,'mac-preflight.cjs'),path.join(appRoot,'mac-preflight.cjs'));
  try{
   run('npm',['install','--omit=dev','--no-audit','--no-fund'],{cwd:appRoot});
   if(['easy Cut','easy Screen'].includes(app.name)){await fs.copyFile(ffmpeg,path.join(appRoot,'ffmpeg'));await fs.chmod(path.join(appRoot,'ffmpeg'),0o755)}
@@ -29,10 +31,12 @@ for(const app of apps){
    const gguf=path.join(modelDir,'resources/easyai');for(const name of await fs.readdir(gguf))await fs.copyFile(path.join(gguf,name),path.join(easyai,name));
   }
   // Ad-hoc signing only. No Developer ID certificate, notarization, or account is claimed.
-  run('codesign',['--force','--deep','--sign','-',bundle]);run('codesign',['--verify','--deep','--strict',bundle]);
+  await progress(app.name,'sign and verify');run('codesign',['--force','--deep','--preserve-metadata=entitlements','--sign','-',bundle]);run('codesign',['--verify','--deep','--strict',bundle]);
   const report=path.join(work,app.slug+'-startup.json'),home=await fs.mkdtemp(path.join(os.tmpdir(),'easy-mac-'));
-  const smoke=spawnSync(binary,[],{env:{...process.env,EASY_MAC_SMOKE:'1',EASY_MAC_TEST_HOME:home,EASY_MAC_REPORT:report},timeout:75000,encoding:'utf8'});
-  let startup;try{startup=JSON.parse(await fs.readFile(report,'utf8'))}catch{throw Error('No startup report: '+String(smoke.stderr).slice(-2000))}if(!startup.ok)throw Error('Startup failed: '+JSON.stringify(startup));
+  await progress(app.name,'launch test');
+  const env={...process.env,EASY_MAC_SMOKE:'1',EASY_MAC_TEST_HOME:home,EASY_MAC_REPORT:report};delete env.GH_TOKEN;delete env.GITHUB_TOKEN;
+  const startup=await new Promise((resolve,reject)=>{let done=false,logs='';const child=spawn(binary,[],{env,detached:true,stdio:['ignore','pipe','pipe']});const kill=()=>{try{process.kill(-child.pid,'SIGKILL')}catch{}};const finish=async(error)=>{if(done)return;done=true;clearTimeout(timer);clearInterval(poll);kill();try{const row=JSON.parse(await fs.readFile(report,'utf8'));if(!row.ok)reject(Error('Startup: '+JSON.stringify(row)));else resolve(row)}catch{reject(Error((error||'Missing startup report')+'\n'+logs.slice(-6000)))}};child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);child.on('error',e=>finish(e.message));child.on('close',()=>finish());const poll=setInterval(()=>fs.stat(report).then(()=>finish()).catch(()=>{}),500);const timer=setTimeout(()=>finish('Hard launch timeout'),45000);});
+  await progress(app.name,'create and verify DMG');
   const disk=path.join(work,app.slug+'-disk');await fs.mkdir(disk,{recursive:true});run('ditto',[bundle,path.join(disk,app.name+'.app')]);await fs.symlink('/Applications',path.join(disk,'Applications'));await fs.copyFile(path.join(appRoot,'MAC-说明.txt'),path.join(disk,'Mac安装与限制.txt'));
   const artifact=path.join(work,`${app.slug}-${app.version}-mac-${arch}.dmg`);run('hdiutil',['create','-volname',app.name,'-srcfolder',disk,'-ov','-format','UDZO',artifact]);run('hdiutil',['verify',artifact]);const hash=crypto.createHash('sha256');for await(const chunk of fsSync.createReadStream(artifact))hash.update(chunk);
   const row={name:app.name,version:app.version,arch,file:path.basename(artifact),sha256:hash.digest('hex'),bytes:(await fs.stat(artifact)).size,startup,notarized:false};reports.push(row);console.log('VERIFIED',row.file,row.sha256);

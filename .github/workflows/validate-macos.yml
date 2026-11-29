@@ -1,6 +1,11 @@
 name: Validate native Mac offline functions
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: Optional app name to recheck
+        type: string
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -13,6 +18,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
+      ONLY_APP: ${{ inputs.app }}
       MAC_RELEASE_TAG: v2026.11.29-mac
     steps:
       - uses: actions/checkout@v4
