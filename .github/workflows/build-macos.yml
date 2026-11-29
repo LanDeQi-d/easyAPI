@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Check native Mac input helper
+        run: swiftc -swift-version 5 -typecheck mac-build/DesktopBridgeMac.swift
       - name: Download reviewed source snapshot
         run: |
           gh release download mac-source-20261129 --pattern mac-source.tar.gz --repo "$GITHUB_REPOSITORY"
