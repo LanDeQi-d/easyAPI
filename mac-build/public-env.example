@@ -1,0 +1,52 @@
+# Public hosting protection (set these in your hosting provider's environment settings)
+REQUIRE_APP_AUTH=false
+APP_USERNAME=admin
+APP_PASSWORD=
+
+# 复制本文件并重命名为 .env，再填入你自己的密钥。
+# 不要把 .env 上传到 Git，也不要把密钥发给任何人。
+
+# DeepSeek
+DEEPSEEK_API_KEY=
+DEEPSEEK_MODEL=deepseek-flash
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+
+# OpenAI
+OPENAI_API_KEY=
+OPENAI_MODEL=
+OPENAI_BASE_URL=https://api.openai.com/v1
+
+# NVIDIA API Catalog（在 build.nvidia.com 获取密钥和完整模型 ID）
+NVIDIA_API_KEY=
+NVIDIA_MODEL=
+NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+
+# Qwen / 阿里云百炼（请按你的地域和控制台选择正确地址及模型）
+QWEN_API_KEY=
+QWEN_MODEL=
+QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+
+# Kimi / 月之暗面（请按你的账号和区域确认）
+KIMI_API_KEY=
+KIMI_MODEL=
+KIMI_BASE_URL=https://api.moonshot.cn/v1
+
+# 小米 MiMo（OpenAI 兼容接口）
+MIMO_API_KEY=
+MIMO_MODEL=mimo-v2.5-pro
+MIMO_BASE_URL=https://api.xiaomimimo.com/v1
+
+# GLM / 智谱
+GLM_API_KEY=
+GLM_MODEL=
+GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+
+# Claude / Anthropic 原生 Messages API
+ANTHROPIC_API_KEY=
+CLAUDE_MODEL=
+
+# 自定义 OpenAI 兼容服务。地址由服务器管理员在这里设置，
+# 网页不能随意传入 URL，避免 SSRF 风险。
+CUSTOM_API_KEY=
+CUSTOM_API_MODEL=
+CUSTOM_API_BASE_URL=
