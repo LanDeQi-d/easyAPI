@@ -1,0 +1,42 @@
+name: Build independent easy apps for Mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac:
+    name: Mac ${{ matrix.arch }} · 19 independent apps
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAC_RELEASE_TAG: v2026.11.29-mac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download reviewed source snapshot
+        run: |
+          gh release download mac-source-20261129 --pattern mac-source.tar.gz --repo "$GITHUB_REPOSITORY"
+          tar -xzf mac-source.tar.gz
+      - name: Install build tooling
+        run: |
+          command -v 7zz || brew install sevenzip
+          cd mac-build
+          npm install --no-audit --no-fund @electron/packager@20.3.1 ffmpeg-static@5.3.0
+      - name: Build, sign ad hoc, launch-test and verify DMGs
+        run: node mac-build/build.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-report-${{ matrix.arch }}
+          path: mac-work/*-report-*.json

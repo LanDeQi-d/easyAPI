@@ -1,0 +1,116 @@
+[
+  {
+    "name": "easy AI friend",
+    "slug": "easy-AI-friend",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy API平台",
+    "slug": "easy-API",
+    "version": "2.2.1",
+    "main": "electron/main.mjs"
+  },
+  {
+    "name": "easy Blackboard",
+    "slug": "easy-Blackboard",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Browser",
+    "slug": "easy-Browser",
+    "version": "1.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Claw",
+    "slug": "easy-Claw",
+    "version": "0.2.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Clock",
+    "slug": "easy-Clock",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Code",
+    "slug": "easy-Code",
+    "version": "1.2.1",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Cut",
+    "slug": "easy-Cut",
+    "version": "0.2.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Day",
+    "slug": "easy-Day",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Dev",
+    "slug": "easy-Dev",
+    "version": "0.2.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Games",
+    "slug": "easy-Games",
+    "version": "0.9.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Mail",
+    "slug": "easy-Mail",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Music",
+    "slug": "easy-Music",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Pet",
+    "slug": "easy-Pet",
+    "version": "0.2.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Plan",
+    "slug": "easy-Plan",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Screen",
+    "slug": "easy-Screen",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy Translate",
+    "slug": "easy-Translate",
+    "version": "0.1.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "easy WPS",
+    "slug": "easy-WPS",
+    "version": "0.2.0",
+    "main": "main.cjs"
+  },
+  {
+    "name": "Otti",
+    "slug": "Otti",
+    "version": "0.3.0",
+    "main": "main.cjs"
+  }
+]
