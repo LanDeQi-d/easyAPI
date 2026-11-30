@@ -1,0 +1,253 @@
+[
+  {
+    "kind": "notes",
+    "name": "easy Notes",
+    "version": "0.1.0",
+    "color": "#a26e4c",
+    "tagline": "记录想法，整理知识",
+    "taglineEn": "Capture ideas. Keep knowledge.",
+    "description": "本地Markdown笔记、标签搜索、自动保存、导出和API总结。",
+    "descriptionEn": "Local Markdown notes, tag search, autosave, export and API summaries.",
+    "channels": [
+      "text"
+    ],
+    "help": "笔记自动保存；Markdown支持标题、粗体、行内代码和代码块，不执行HTML。",
+    "helpEn": "Notes autosave. Markdown supports headings, bold, inline code and code blocks; HTML is never executed.",
+    "filters": [
+      {
+        "name": "Notes",
+        "extensions": [
+          "md",
+          "txt",
+          "json"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "share",
+    "name": "easy Share",
+    "version": "0.1.0",
+    "color": "#487c78",
+    "tagline": "在设备之间，自由分享",
+    "taglineEn": "Share between your devices.",
+    "description": "同一局域网内的文件分享、六位私人房间码和接收确认。",
+    "descriptionEn": "Local-network file sharing, six-digit private room codes and host-approved uploads.",
+    "channels": [],
+    "help": "仅局域网HTTP，不提供公网发现、加密隧道或中继。房间关闭后代码失效。",
+    "helpEn": "LAN HTTP only: no public discovery, encrypted tunnel or relay. Closing a room invalidates its code.",
+    "filters": [
+      {
+        "name": "Share",
+        "extensions": [
+          "*"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "clipboard",
+    "name": "easy Clipboard",
+    "version": "0.1.0",
+    "color": "#87709f",
+    "tagline": "复制过的，找得到",
+    "taglineEn": "Find what you copied.",
+    "description": "加密的本地纯文本剪贴板历史、搜索、收藏和排除规则。",
+    "descriptionEn": "Encrypted local plain-text clipboard history, search, pins and exclusion rules.",
+    "channels": [],
+    "help": "默认关闭记录。密码、验证码和其他敏感内容无法完全自动识别，处理时请暂停。",
+    "helpEn": "Capture is off by default. Passwords, verification codes and sensitive text cannot always be detected; pause when handling them.",
+    "filters": [
+      {
+        "name": "Clipboard",
+        "extensions": [
+          "txt"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "toolbox",
+    "name": "easy Toolbox",
+    "version": "0.1.0",
+    "color": "#b08c49",
+    "tagline": "把小事，处理利落",
+    "taglineEn": "Small tasks, neatly done.",
+    "description": "JSON、文本与编码工具，文件校验、ZIP压缩解压和二维码。",
+    "descriptionEn": "JSON, text and encoding tools, file hashes, ZIP archives and QR codes.",
+    "channels": [],
+    "help": "压缩输入上限100MB；解压上限200MB、1000项，输出到新建目录。",
+    "helpEn": "ZIP input limit: 100 MB. Extraction: 200 MB / 1000 entries, into a new directory.",
+    "filters": [
+      {
+        "name": "Toolbox",
+        "extensions": [
+          "*"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "pixel",
+    "name": "easy Pixel",
+    "version": "0.1.0",
+    "color": "#6e8b58",
+    "tagline": "从一个像素开始",
+    "taglineEn": "Start with a pixel.",
+    "description": "像素绘画、填色取色、撤销、逐帧动画和精灵图导出。",
+    "descriptionEn": "Pixel painting, fill and color picking, undo, frame animation and spritesheet export.",
+    "channels": [],
+    "help": "画布8至128像素、最多60帧。保存为JSON继续编辑；导出PNG或横向精灵图。",
+    "helpEn": "Canvas: 8–128 pixels, up to 60 frames. Save JSON to edit later, or export PNG and horizontal spritesheets.",
+    "filters": [
+      {
+        "name": "Pixel",
+        "extensions": [
+          "json"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "subtitle",
+    "name": "easy Subtitle",
+    "version": "0.1.0",
+    "color": "#5d82a6",
+    "tagline": "让每句话，有迹可循",
+    "taglineEn": "Every word, on time.",
+    "description": "SRT/VTT字幕编辑、媒体预览、API语音转写和字幕翻译。",
+    "descriptionEn": "SRT/VTT editing, media preview, API transcription and subtitle translation.",
+    "channels": [
+      "transcription",
+      "text"
+    ],
+    "help": "语音转写须使用支持verbose_json分段时间戳的/audio/transcriptions接口。提取后的音频不超过25MB，普通聊天API无法替代。",
+    "helpEn": "ASR requires /audio/transcriptions with verbose_json segment timestamps. Extracted audio must be under 25 MB; a chat API cannot replace it.",
+    "filters": [
+      {
+        "name": "Subtitle",
+        "extensions": [
+          "mp4",
+          "mov",
+          "webm",
+          "mp3",
+          "wav",
+          "m4a",
+          "flac",
+          "ogg",
+          "srt",
+          "vtt",
+          "json"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "comic",
+    "name": "easy Comic",
+    "version": "0.1.0",
+    "color": "#b46e68",
+    "tagline": "让故事，走进画面",
+    "taglineEn": "Give your story a frame.",
+    "description": "漫画分镜、角色设定、对白排版、Seedream图片、Seedance视频与Updream作品导入。",
+    "descriptionEn": "Comic panels, character notes, dialogue layout, Seedream images, Seedance video and Updream work import.",
+    "channels": [
+      "image",
+      "video"
+    ],
+    "help": "Updream仅提供官网入口及下载作品导入；Seedream/Seedance使用你配置的火山方舟兼容API。视频需手动查询任务，停止本地等待不会停止服务商计费。",
+    "helpEn": "Updream provides an official-site link and local import only. Seedream/Seedance use your configured Ark-compatible APIs. Check video jobs manually; stopping locally does not stop provider billing.",
+    "filters": [
+      {
+        "name": "Comic",
+        "extensions": [
+          "png",
+          "jpg",
+          "jpeg",
+          "webp",
+          "mp4",
+          "webm"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "learn",
+    "name": "easy Learn",
+    "version": "0.1.0",
+    "color": "#7d8d52",
+    "tagline": "把知识，变成记得住的事",
+    "taglineEn": "Make knowledge stick.",
+    "description": "手动或API生成问答卡组、编辑核对、间隔复习、导入导出。",
+    "descriptionEn": "Manual or API-generated flashcards, editing, spaced review and import/export.",
+    "channels": [
+      "text"
+    ],
+    "help": "API生成后请核对。复习根据忘记、困难、记得、轻松四档安排下次时间。",
+    "helpEn": "Review API-generated content for accuracy. Again, Hard, Good and Easy ratings schedule the next review.",
+    "filters": [
+      {
+        "name": "Learn",
+        "extensions": [
+          "json"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "sound",
+    "name": "easy Sound",
+    "version": "0.1.0",
+    "color": "#917397",
+    "tagline": "听见创作的细节",
+    "taglineEn": "Hear the details.",
+    "description": "麦克风录音、波形预览、音频裁剪拼接、淡入淡出、降噪和格式转换。",
+    "descriptionEn": "Microphone recording, waveforms, trim/join, fades, noise reduction and format conversion.",
+    "channels": [],
+    "help": "音频在本机由FFmpeg处理；录音需系统麦克风权限，保存为WebM后可转换。大于30MB的文件跳过波形解码。",
+    "helpEn": "FFmpeg processes audio locally. Recording needs microphone permission and saves WebM for later conversion. Files above 30 MB skip waveform decoding.",
+    "filters": [
+      {
+        "name": "Sound",
+        "extensions": [
+          "mp3",
+          "wav",
+          "flac",
+          "m4a",
+          "aac",
+          "ogg",
+          "webm",
+          "mp4",
+          "aif",
+          "aiff"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "photo",
+    "name": "easy Photo",
+    "version": "0.1.0",
+    "color": "#af855a",
+    "tagline": "留住照片，也留住原图",
+    "taglineEn": "Keep your photos. Keep originals.",
+    "description": "本地照片导入、预览、裁剪旋转、调色、添加文字和PNG/JPEG/WebP导出。",
+    "descriptionEn": "Local photo import, preview, crop/rotate, adjustments, text overlays and PNG/JPEG/WebP export.",
+    "channels": [],
+    "help": "编辑画布最长边4096像素；原图保留。GIF编辑单帧，不提供云同步或人脸识别。",
+    "helpEn": "Editing canvas is limited to a 4096-pixel longest edge. Originals are preserved. GIF edits use one frame; no cloud sync or face recognition.",
+    "filters": [
+      {
+        "name": "Photo",
+        "extensions": [
+          "png",
+          "jpg",
+          "jpeg",
+          "webp",
+          "gif",
+          "bmp"
+        ]
+      }
+    ]
+  }
+]
