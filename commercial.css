@@ -26,3 +26,14 @@
 .commercial-header .site-nav nav .mega-grid>a:nth-child(n){display:flex}.commercial-header .site-nav nav>a:nth-child(n){display:block}
 
 [data-mac-product]{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}[data-mac-product]>small{width:100%;font-size:14px;color:var(--muted)}.download-list article [data-mac-product]{grid-column:2/-1}.download-list [data-mac-product] a{font-size:14px;min-height:36px;padding:8px 13px}#mac-release-note{font-size:13px;color:var(--muted);line-height:1.9;max-width:950px}
+
+/* Keep Windows and both Mac architectures together in each product row. */
+.download-list .download-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;flex:0 0 auto;min-width:0;max-width:100%}
+.download-list .download-actions [data-mac-product]{display:contents;margin:0}
+.download-list .download-actions [data-mac-product]>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.download-list .download-actions .button{font-size:14px;min-height:40px;padding:10px 15px;margin:0}
+@media(max-width:950px){.download-list article{flex-wrap:wrap}.download-list .download-actions{flex:0 1 calc(100% - 53px);justify-content:flex-start;margin-left:53px}}
+@media(max-width:650px){.download-list .download-actions{min-width:0;flex:1 1 calc(100% - 44px);margin-left:44px}.download-list .download-actions .button{font-size:13px;padding:9px 12px;min-height:38px}}
+
+.download-list article>div:not(.download-actions){min-width:0}
+.download-list .download-actions .button{flex:0 0 auto;width:auto}
