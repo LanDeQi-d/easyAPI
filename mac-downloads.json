@@ -1,5 +1,5 @@
 {
-  "release": "v2026.11.29-mac",
+  "release": "v2026.11.30-tools",
   "minMacOS": "14.0",
   "signing": "ad-hoc",
   "notarized": false,
@@ -347,6 +347,206 @@
       "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.29-mac/Otti-0.3.0-mac-x64.dmg",
       "bytes": 148290606,
       "sha256": "9b91c02fa5da6d202ec7d11e5719532b3a86bdef05819965e701d17d3d246846"
+    },
+    {
+      "name": "easy Notes",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Notes-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Notes-0.1.0-mac-arm64.dmg",
+      "bytes": 132336122,
+      "sha256": "dbd8a4a0cd26a82f2df26b44c82969632637088df71f387067310ff538329a22"
+    },
+    {
+      "name": "easy Notes",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Notes-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Notes-0.1.0-mac-x64.dmg",
+      "bytes": 139475905,
+      "sha256": "2bbfa8daa01cd6c86dad6cd437a41ce43e5f815d353d117dbeb6376eb93f9ae8"
+    },
+    {
+      "name": "easy Share",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Share-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Share-0.1.0-mac-arm64.dmg",
+      "bytes": 132028078,
+      "sha256": "0ea167b13568fca5f039dba6601460b82a8b173543d9f84801ddb4f73c85bfc5"
+    },
+    {
+      "name": "easy Share",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Share-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Share-0.1.0-mac-x64.dmg",
+      "bytes": 139595181,
+      "sha256": "58eb63f9c46a40fc2ec3adbb81199b063c95d21d55c6b2e896f3fefd16e95f64"
+    },
+    {
+      "name": "easy Clipboard",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Clipboard-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Clipboard-0.1.0-mac-arm64.dmg",
+      "bytes": 132762843,
+      "sha256": "efd8f65a0a5e90d06ac47ff20f6a26f1fa4d3b52c4fa7df3462539fb51ebeec7"
+    },
+    {
+      "name": "easy Clipboard",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Clipboard-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Clipboard-0.1.0-mac-x64.dmg",
+      "bytes": 139578233,
+      "sha256": "194d6c26bdcadee311ae9a8fa8ee13d4b0e453aed76d46f1b747252d8b444fc6"
+    },
+    {
+      "name": "easy Toolbox",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Toolbox-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Toolbox-0.1.0-mac-arm64.dmg",
+      "bytes": 131609064,
+      "sha256": "d181aa9ecdb39e4e0959a9caa8203f49640308bfd5a3ecc9145c5321e3336a02"
+    },
+    {
+      "name": "easy Toolbox",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Toolbox-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Toolbox-0.1.0-mac-x64.dmg",
+      "bytes": 139599082,
+      "sha256": "b0e473f324f567a38d5e25a002df3f2b24bd2b22659040fd2f0fc7ce45fe091a"
+    },
+    {
+      "name": "easy Pixel",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Pixel-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Pixel-0.1.0-mac-arm64.dmg",
+      "bytes": 131978903,
+      "sha256": "9945fc1ce2ef8575aeb19e80c771453e6c4d5c6d22d1c1a0187216ffeec3ddb4"
+    },
+    {
+      "name": "easy Pixel",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Pixel-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Pixel-0.1.0-mac-x64.dmg",
+      "bytes": 139824549,
+      "sha256": "d98acad309bee37d08fed4abbea80b1dfb1b1e7e4e89486fc974f22cb6119460"
+    },
+    {
+      "name": "easy Subtitle",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Subtitle-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Subtitle-0.1.0-mac-arm64.dmg",
+      "bytes": 152639648,
+      "sha256": "ae02f844f7aa80730361d051e6356310405d3b7ec922765b4f8a94369b8eb17f"
+    },
+    {
+      "name": "easy Subtitle",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Subtitle-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Subtitle-0.1.0-mac-x64.dmg",
+      "bytes": 168420235,
+      "sha256": "13d928ec35932d3a769dcc42e828b3b4c2a11b5ead7447a9df4019f0f7aeecdb"
+    },
+    {
+      "name": "easy Comic",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Comic-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Comic-0.1.0-mac-arm64.dmg",
+      "bytes": 131593859,
+      "sha256": "79c412ceeec7e3c50fcabc4cb3e6c7832819538ee622e7df71bc497a46411818"
+    },
+    {
+      "name": "easy Comic",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Comic-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Comic-0.1.0-mac-x64.dmg",
+      "bytes": 138471079,
+      "sha256": "9ef1c195de7c7fd9cc82acd434c080fcfbd69a9b35e6ce7befd89aac41a6de69"
+    },
+    {
+      "name": "easy Learn",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Learn-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Learn-0.1.0-mac-arm64.dmg",
+      "bytes": 132179091,
+      "sha256": "f4481f7caa7a929767634342226e5a872bc707d580f0dce1e55f3d1d694ac37c"
+    },
+    {
+      "name": "easy Learn",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Learn-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Learn-0.1.0-mac-x64.dmg",
+      "bytes": 138910690,
+      "sha256": "0f76b921592548f6b02f86238c4dc2743209c0b4bfd8bd1a63e758610c9d6eb8"
+    },
+    {
+      "name": "easy Sound",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Sound-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Sound-0.1.0-mac-arm64.dmg",
+      "bytes": 152932836,
+      "sha256": "b495e8ad2abfefd638f0cb5a29eddbf442dccae576e237081df80c885cfd1136"
+    },
+    {
+      "name": "easy Sound",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Sound-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Sound-0.1.0-mac-x64.dmg",
+      "bytes": 167965069,
+      "sha256": "61baef62623013826acd55e57d395befec9ff1182f07994389b58c7419c54686"
+    },
+    {
+      "name": "easy Photo",
+      "version": "0.1.0",
+      "arch": "arm64",
+      "nativeLaunchVerified": false,
+      "file": "easy-Photo-0.1.0-mac-arm64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Photo-0.1.0-mac-arm64.dmg",
+      "bytes": 131715603,
+      "sha256": "94397462d5ff695779e0f41a711a75b04c1f4622aeb74c9a0c08c59f20b5d324"
+    },
+    {
+      "name": "easy Photo",
+      "version": "0.1.0",
+      "arch": "x64",
+      "nativeLaunchVerified": true,
+      "file": "easy-Photo-0.1.0-mac-x64.dmg",
+      "url": "https://github.com/LanDeQi-d/easyAPI/releases/download/v2026.11.30-tools/easy-Photo-0.1.0-mac-x64.dmg",
+      "bytes": 139668559,
+      "sha256": "f5a44e263b3791662fe993fb2c09e2f19f763db032bc688a86c3e40584757e1d"
     }
   ]
 }
